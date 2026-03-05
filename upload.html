@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <!-- Meta Tags SEO -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Upload desain Anda ke ALL PRINTING SEMPUR - Marketplace template desain terlengkap Indonesia.">
+    <meta name="keywords" content="upload desain, upload template, upload CDR PSD, bagi desain, marketplace desain">
+    <meta name="author" content="ALL PRINTING SEMPUR">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://all-printing-sempur.netlify.app/upload.html">
+    <meta property="og:title" content="Upload Desain - ALL PRINTING SEMPUR">
+    <meta property="og:description" content="Upload desain Anda dan bagi ke ribuan pengguna lain">
+    
+    <title>Upload Desain - ALL PRINTING SEMPUR</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        /* Upload Page Specific Styles */
+        .upload-page {
+            padding-top: 100px;
+            min-height: 100vh;
+            background: var(--white-light);
+        }
+        
+        .upload-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: var(--spacing-xxl) var(--spacing-lg);
+        }
+        
+        .upload-header {
+            text-align: center;
+            margin-bottom: var(--spacing-xxl);
+        }
+        
+        .upload-header h1 {
+            font-size: 2.5rem;
+            color: var(--primary-black);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .upload-header p {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+        
+        .upload-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-xxl);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .upload-form {
+            display: grid;
+            gap: var(--spacing-xl);
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+        }
+        
+        .form-label {
+            font-weight: 600;
+            color: var(--primary-black);
+            font-size: 0.95rem;
+        }
+        
+        .form-label i {
+            color: var(--primary-red);
+            margin-right: var(--spacing-xs);
+        }
+        
+        .form-input,
+        .form-select,
+        .form-textarea {
+            padding: var(--spacing-md);
+            border: 2px solid var(--gray-light);
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            transition: var(--transition-normal);
+        }
+        
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            border-color: var(--primary-red);
+            box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.1);
+        }
+        
+        .form-textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        /* File Upload Area */
+        .file-upload-area {
+            border: 3px dashed var(--gray-light);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-xxl);
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition-normal);
+            background: var(--white-light);
+        }
+        
+        .file-upload-area:hover,
+        .file-upload-area.dragover {
+            border-color: var(--primary-red);
+            background: rgba(230, 57, 70, 0.05);
+        }
+        
+        .file-upload-area i {
+            font-size: 4rem;
+            color: var(--primary-red);
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .file-upload-area h3 {
+            font-size: 1.3rem;
+            color: var(--primary-black);
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .file-upload-area p {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+        
+        .file-upload-area .file-types {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-lg);
+        }
+        
+        .file-type-badge {
+            padding: var(--spacing-xs) var(--spacing-md);
+            background: var(--primary-black);
+            color: var(--white);
+            border-radius: var(--radius-sm);
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .file-input {
+            display: none;
+        }
+        
+        /* Preview Image */
+        .image-preview {
+            margin-top: var(--spacing-lg);
+            display: none;
+        }
+        
+        .image-preview.active {
+            display: block;
+        }
+        
+        .preview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: var(--spacing-md);
+        }
+        
+        .preview-item {
+            position: relative;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            aspect-ratio: 1;
+        }
+        
+        .preview-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .preview-remove {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            width: 25px;
+            height: 25px;
+            background: var(--primary-red);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+        
+        /* Multiple File Upload */
+        .file-list {
+            margin-top: var(--spacing-lg);
+        }
+        
+        .file-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: var(--spacing-md);
+            background: var(--white-light);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .file-item-info {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+        }
+        
+        .file-item-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-black);
+            color: var(--white);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .file-item-name {
+            font-weight: 500;
+            color: var(--primary-black);
+        }
+        
+        .file-item-size {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+        
+        .file-item-remove {
+            color: var(--primary-red);
+            cursor: pointer;
+            padding: var(--spacing-sm);
+        }
+        
+        /* Submit Button */
+        .submit-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--spacing-sm);
+            padding: var(--spacing-lg) var(--spacing-xxl);
+            background: var(--primary-red);
+            color: var(--white);
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: var(--radius-lg);
+            transition: var(--transition-normal);
+            width: 100%;
+        }
+        
+        .submit-btn:hover {
+            background: var(--primary-red-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .submit-btn:disabled {
+            background: var(--gray);
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        /* Guidelines */
+        .guidelines {
+            margin-top: var(--spacing-xxl);
+            padding: var(--spacing-xl);
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .guidelines h3 {
+            font-size: 1.3rem;
+            color: var(--primary-black);
+            margin-bottom: var(--spacing-lg);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+        
+        .guidelines h3 i {
+            color: var(--primary-red);
+        }
+        
+        .guidelines ul {
+            list-style: none;
+        }
+        
+        .guidelines li {
+            padding: var(--spacing-sm) 0;
+            color: var(--gray-dark);
+            display: flex;
+            align-items: flex-start;
+            gap: var(--spacing-sm);
+        }
+        
+        .guidelines li i {
+            color: var(--accent-green);
+            margin-top: 4px;
+        }
+        
+        /* Success Message */
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: var(--spacing-xxl);
+        }
+        
+        .success-message.active {
+            display: block;
+        }
+        
+        .success-message i {
+            font-size: 5rem;
+            color: var(--accent-green);
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .success-message h2 {
+            font-size: 2rem;
+            color: var(--primary-black);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .success-message p {
+            color: var(--gray);
+            margin-bottom: var(--spacing-xl);
+        }
+        
+        .success-message .btn-home {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            padding: var(--spacing-md) var(--spacing-xl);
+            background: var(--primary-red);
+            color: var(--white);
+            border-radius: var(--radius-md);
+            font-weight: 600;
+        }
+        
+        /* Loading Spinner */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .upload-container {
+                padding: var(--spacing-xl) var(--spacing-md);
+            }
+            
+            .upload-card {
+                padding: var(--spacing-lg);
+            }
+            
+            .upload-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .file-upload-area {
+                padding: var(--spacing-xl);
+            }
+            
+            .file-upload-area i {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="index.html" class="logo">
+                    <span class="logo-icon"><i class="fas fa-print"></i></span>
+                    <span class="logo-text">ALL PRINTING <span class="logo-highlight">SEMPUR</span></span>
+                </a>
+                
+                <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                
+                <ul class="nav-menu" id="navMenu">
+                    <li class="nav-item">
+                        <a href="index.html#home" class="nav-link">HOME</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="index.html#download-desain" class="nav-link">DOWNLOAD DESAIN <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="index.html#category-banner">Banner / Spanduk</a></li>
+                            <li><a href="index.html#category-kartu">Kartu Nama</a></li>
+                            <li><a href="index.html#category-idcard">ID Card</a></li>
+                            <li><a href="index.html#category-papan">Papan Nama</a></li>
+                            <li><a href="index.html#category-sertifikat">Sertifikat</a></li>
+                            <li><a href="index.html#category-stempel">Stempel</a></li>
+                            <li><a href="index.html#category-stiker">Stiker</a></li>
+                            <li><a href="index.html#category-undangan">Undangan</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a href="index.html#download-software" class="nav-link">DOWNLOAD SOFTWARE</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="index.html#makalah" class="nav-link">MAKALAH</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="index.html#contact" class="nav-link">CONTACT</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="upload.html" class="nav-link btn-upload active"><i class="fas fa-cloud-upload-alt"></i> UPLOAD</a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Upload Page Content -->
+    <main class="upload-page">
+        <div class="upload-container">
+            <div class="upload-header">
+                <h1><i class="fas fa-cloud-upload-alt"></i> Upload Desain anda</h1>
+                <p>Bagi kreativitas Anda dengan ribuan pengguna ALL PRINTING SEMPUR</p>
+            </div>
+            
+            <!-- Upload Form -->
+            <div class="upload-card" id="uploadCard">
+                <form class="upload-form" id="uploadForm">
+                    <!-- Title -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-heading"></i> Judul Desain
+                        </label>
+                        <input type="text" class="form-input" id="designTitle" placeholder="Contoh: Banner Promo Akhir Tahun" required>
+                    </div>
+                    
+                    <!-- Category -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-folder"></i> Kategori
+                        </label>
+                        <select class="form-select" id="designCategory" required>
+                            <option value="">Pilih Kategori</option>
+                            <option value="banner">Banner / Spanduk</option>
+                            <option value="kartu-nama">Kartu Nama</option>
+                            <option value="id-card">ID Card</option>
+                            <option value="papan-nama">Papan Nama</option>
+                            <option value="sertifikat">Sertifikat</option>
+                            <option value="stempel">Stempel</option>
+                            <option value="stiker">Stiker</option>
+                            <option value="undangan">Undangan</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Description -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-align-left"></i> Deskripsi
+                        </label>
+                        <textarea class="form-textarea" id="designDescription" placeholder="Jelaskan tentang desain Anda..." required></textarea>
+                    </div>
+                    
+                    <!-- Preview Image -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-image"></i> Gambar Preview
+                        </label>
+                        <div class="file-upload-area" id="previewUpload">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <h3>Klik atau drag & drop gambar preview</h3>
+                            <p>atau</p>
+                            <button type="button" class="search-btn" style="margin: 0 auto;">Pilih File</button>
+                            <div class="file-types">
+                                <span class="file-type-badge">JPG</span>
+                                <span class="file-type-badge">PNG</span>
+                                <span class="file-type-badge">WEBP</span>
+                            </div>
+                        </div>
+                        <input class="file-input" type="file" id="previewInput" accept="image/*" multiple>
+                        
+                        <!-- Preview Grid -->
+                        <div class="image-preview" id="previewContainer">
+                            <div class="preview-grid" id="previewGrid"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Design File -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-file-code"></i> File Desain (CDR/PSD)
+                        </label>
+                        <div class="file-upload-area" id="fileUpload">
+                            <i class="fas fa-file-download"></i>
+                            <h3>Upload file desain (CDR atau PSD)</h3>
+                            <p>Format: .cdr, .psd, .ai</p>
+                        </div>
+                        <input type="file" class="file-input" id="fileInput" accept=".cdr,.psd,.ai">
+                        <div class="file-list" id="fileList"></div>
+                    </div>
+                    
+                    <!-- Submit -->
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        <i class="fas fa-paper-plane"></i> Upload Desain
+                    </button>
+                </form>
+            </div>
+            
+            <!-- Success Message -->
+            <div class="success-message" id="successMessage">
+                <i class="fas fa-check-circle"></i>
+                <h2>Desain Berhasil Diupload!</h2>
+                <p>Terima kasih telah berbagi desain Anda. Desain Anda akan muncul di halaman utama.</p>
+                <a href="index.html" class="btn-home">
+                    <i class="fas fa-home"></i> Kembali ke Home
+                </a>
+            </div>
+            
+            <!-- Guidelines -->
+            <div class="guidelines">
+                <h3><i class="fas fa-info-circle"></i> Panduan Upload Desain</h3>
+                <ul>
+                    <li><i class="fas fa-check"></i> Pastikan gambar preview memiliki kualitas tinggi (minimal 800x600 piksel)</li>
+                    <li><i class="fas fa-check"></i> File CDR harus menggunakan CorelDRAW X7 atau versi sebelumnya</li>
+                    <li><i class="fas fa-check"></i> File PSD harus menggunakan Adobe Photoshop CS6 atau versi sebelumnya</li>
+                    <li><i class="fas fa-check"></i> Deskripsi harus jelas dan informasi mengenai penggunaan desain</li>
+                    <li><i class="fas fa-check"></i> Pastikan tidak ada watermark pada preview gambar</li>
+                    <li><i class="fas fa-check"></i> Desain yang diupload harus original atau Anda memiliki lisensinya</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <!-- Floating Buttons -->
+    <a href="https://wa.me/6281933126362" class="floating-whatsapp" target="_blank" aria-label="Chat WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Scroll to Top -->
+    <button class="scroll-to-top" id="scrollToTop" aria-label="Scroll to Top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script>
+        // API Configuration
+const API_BASE_URL = 'http://localhost:3000/api';
+        
+        // DOM Elements
+        const uploadForm = document.getElementById('uploadForm');
+        const uploadCard = document.getElementById('uploadCard');
+        const successMessage = document.getElementById('successMessage');
+        const previewUpload = document.getElementById('previewUpload');
+        const previewInput = document.getElementById('previewInput');
+        const previewContainer = document.getElementById('previewContainer');
+        const previewGrid = document.getElementById('previewGrid');
+        const fileUpload = document.getElementById('fileUpload');
+        const fileInput = document.getElementById('fileInput');
+        const fileList = document.getElementById('fileList');
+        const submitBtn = document.getElementById('submitBtn');
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navMenu = document.getElementById('navMenu');
+        const scrollToTop = document.getElementById('scrollToTop');
+        const header = document.getElementById('header');
+
+        // Store selected files
+        let selectedImage = null;
+        let selectedFile = null;
+
+        // Preview Image Upload
+        previewInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                selectedImage = file;
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    previewContainer.classList.add('active');
+                    previewGrid.innerHTML = `
+                        <div class="preview-item">
+                            <img src="${e.target.result}" alt="Preview">
+                            <span class="preview-remove" id="removePreview">
+                                <i class="fas fa-times"></i>
+                            </span>
+                        </div>
+                    `;
+                    document.getElementById('removePreview').addEventListener('click', () => {
+                        selectedImage = null;
+                        previewContainer.classList.remove('active');
+                        previewInput.value = '';
+                    });
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Drag and Drop for Preview
+        previewUpload.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            previewUpload.classList.add('dragover');
+        });
+
+        previewUpload.addEventListener('dragleave', () => {
+            previewUpload.classList.remove('dragover');
+        });
+
+        previewUpload.addEventListener('drop', (e) => {
+            e.preventDefault();
+            previewUpload.classList.remove('dragover');
+            const file = e.dataTransfer.files[0];
+            if (file && file.type.startsWith('image/')) {
+                previewInput.files = e.dataTransfer.files;
+                const event = new Event('change');
+                previewInput.dispatchEvent(event);
+            }
+        });
+
+        previewUpload.addEventListener('click', () => {
+            previewInput.click();
+        });
+
+        // Design File Upload
+        fileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                selectedFile = file;
+                fileList.innerHTML = `
+                    <div class="file-item">
+                        <div class="file-item-info">
+                            <div class="file-item-icon">
+                                <i class="fas fa-file-code"></i>
+                            </div>
+                            <div>
+                                <div class="file-item-name">${file.name}</div>
+                                <div class="file-item-size">${formatFileSize(file.size)}</div>
+                            </div>
+                        </div>
+                        <span class="file-item-remove" id="removeFile">
+                            <i class="fas fa-times"></i>
+                        </span>
+                    </div>
+                `;
+                document.getElementById('removeFile').addEventListener('click', () => {
+                    selectedFile = null;
+                    fileList.innerHTML = '';
+                    fileInput.value = '';
+                });
+            }
+        });
+
+        // Drag and Drop for File
+        fileUpload.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            fileUpload.classList.add('dragover');
+        });
+
+        fileUpload.addEventListener('dragleave', () => {
+            fileUpload.classList.remove('dragover');
+        });
+
+        fileUpload.addEventListener('drop', (e) => {
+            e.preventDefault();
+            fileUpload.classList.remove('dragover');
+            const file = e.dataTransfer.files[0];
+            if (file) {
+                fileInput.files = e.dataTransfer.files;
+                const event = new Event('change');
+                fileInput.dispatchEvent(event);
+            }
+        });
+
+        fileUpload.addEventListener('click', () => {
+            fileInput.click();
+        });
+
+        // Format File Size
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        // Form Submit - Upload to Server
+        uploadForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            // Get form data
+            const title = document.getElementById('designTitle').value;
+            const category = document.getElementById('designCategory').value;
+            const description = document.getElementById('designDescription').value;
+            
+            // Validation
+            if (!title || !category || !description) {
+                alert('Mohon lengkapi semua field yang wajib diisi!');
+                return;
+            }
+            
+            if (!selectedImage) {
+                alert('Mohon upload gambar preview!');
+                return;
+            }
+            
+            // Show loading state
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="loading"></span> Mengupload...';
+            
+            // Create FormData
+            const formData = new FormData();
+            formData.append('title', title);
+            formData.append('category', category);
+            formData.append('description', description);
+            formData.append('image', selectedImage);
+            if (selectedFile) {
+                formData.append('file', selectedFile);
+            }
+            
+            try {
+                // Send to server
+                const response = await fetch(`${API_BASE_URL}/upload`, {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                if (response.ok) {
+                    // Show success
+                    uploadCard.style.display = 'none';
+                    successMessage.classList.add('active');
+                    successMessage.scrollIntoView({ behavior: 'smooth' });
+                } else {
+                    throw new Error('Upload failed');
+                }
+            } catch (error) {
+                console.log('Server not available, saving locally');
+                alert('Server tidak tersedia. Desain akan disimpan secara lokal.');
+                
+                // Save to localStorage as fallback
+                const localTemplates = JSON.parse(localStorage.getItem('templates') || '[]');
+                localTemplates.push({
+                    id: Date.now(),
+                    title,
+                    category,
+                    categoryLabel: document.getElementById('designCategory').options[document.getElementById('designCategory').selectedIndex].text,
+                    description,
+                    image: selectedImage.name,
+                    file: selectedFile ? selectedFile.name : null,
+                    date: new Date().toISOString().split('T')[0]
+                });
+                localStorage.setItem('templates', JSON.stringify(localTemplates));
+                
+                // Show success
+                uploadCard.style.display = 'none';
+                successMessage.classList.add('active');
+                successMessage.scrollIntoView({ behavior: 'smooth' });
+            }
+            
+            // Reset button
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Upload Desain';
+        });
+
+        // Mobile Menu Toggle
+        mobileToggle.addEventListener('click', () => {
+            mobileToggle.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Scroll Effects
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                scrollToTop.classList.add('visible');
+            } else {
+                scrollToTop.classList.remove('visible');
+            }
+            
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        scrollToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
+

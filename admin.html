@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - ALL PRINTING SEMPUR</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #1a1a1a;
+            color: #fff;
+            min-height: 100vh;
+        }
+        
+        .header {
+            background: #2d2d2d;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .logo span {
+            color: #e63946;
+        }
+        
+        .btn-back {
+            background: #e63946;
+            color: #fff;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: #2d2d2d;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .stat-card h3 {
+            font-size: 2rem;
+            color: #e63946;
+        }
+        
+        .stat-card p {
+            color: #888;
+        }
+        
+        .section {
+            background: #2d2d2d;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+        
+        .section h2 {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #3d3d3d;
+        }
+        
+        th {
+            background: #3d3d3d;
+        }
+        
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        
+        .btn-delete {
+            background: #dc3545;
+            color: #fff;
+        }
+        
+        .btn-view {
+            background: #e63946;
+            color: #fff;
+        }
+        
+        .empty {
+            text-align: center;
+            padding: 2rem;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">ALL PRINTING <span>SEMPUR</span> - Admin</div>
+        <a href="index.html" class="btn-back"><i class="fas fa-arrow-left"></i> Kembali</a>
+    </header>
+    
+    <div class="container">
+        <div class="stats">
+            <div class="stat-card">
+                <h3 id="totalTemplates">0</h3>
+                <p>Total Template</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="bannerCount">0</h3>
+                <p>Banner</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="kartuCount">0</h3>
+                <p>Kartu Nama</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="otherCount">0</h3>
+                <p>Lainnya</p>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2><i class="fas fa-list"></i> Daftar Template</h2>
+            <table id="templateTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Judul</th>
+                        <th>Kategori</th>
+                        <th>Tanggal</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="templateList">
+                    <tr>
+                        <td colspan="5" class="empty">Memuat data...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <script>
+        const API_URL = 'http://localhost:3000/api/templates';
+        
+        async function loadTemplates() {
+            try {
+                const response = await fetch(API_URL);
+                const templates = await response.json();
+                
+                document.getElementById('totalTemplates').textContent = templates.length;
+                document.getElementById('bannerCount').textContent = templates.filter(t => t.category === 'banner').length;
+                document.getElementById('kartuCount').textContent = templates.filter(t => t.category === 'kartu-nama').length;
+                document.getElementById('otherCount').textContent = templates.filter(t => t.category !== 'banner' && t.category !== 'kartu-nama').length;
+                
+                const tbody = document.getElementById('templateList');
+                
+                if (templates.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="5" class="empty">Belum ada template</td></tr>';
+                    return;
+                }
+                
+                tbody.innerHTML = templates.map(t => `
+                    <tr>
+                        <td>${t.id}</td>
+                        <td>${t.title}</td>
+                        <td>${t.categoryLabel || t.category}</td>
+                        <td>${t.date || '-'}</td>
+                        <td>
+                            <button class="btn btn-delete" onclick="deleteTemplate(${t.id})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('templateList').innerHTML = 
+                    '<tr><td colspan="5" class="empty">Gagal memuat data</td></tr>';
+            }
+        }
+        
+        async function deleteTemplate(id) {
+            if (!confirm('Hapus template ini?')) return;
+            
+            try {
+                const response = await fetch(API_URL + '/' + id, { method: 'DELETE' });
+                if (response.ok) {
+                    loadTemplates();
+                }
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+        
+        loadTemplates();
+    </script>
+</body>
+</html>
+
